@@ -7,7 +7,8 @@ export default function WishTerminal({
   onSelectSlot,
   onEditWish,
   onShareUrl,
-  onImportText
+  onImportText,
+  onResetWishes
 }) {
   const visibleWishes = wishes.slice(0, slotCount);
   const currentWish = visibleWishes.find((w) => w.slot === activeSlot) || visibleWishes[0];
@@ -141,6 +142,13 @@ export default function WishTerminal({
           onClick={() => setShowPasteBox((v) => !v)}
         >
           Paste Wishes
+        </button>
+        <button
+          type="button"
+          className="akari-btn"
+          onClick={onResetWishes}
+        >
+          Reset
         </button>
       </div>
     </div>

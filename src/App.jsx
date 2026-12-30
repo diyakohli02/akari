@@ -5,12 +5,13 @@ import HandTracker from './components/HandTracker';
 import MicBlowMeter from './components/MicBlowMeter';
 import WishTerminal from './components/WishTerminal';
 import WishModal from './components/WishModal';
+import defaultWishes from './data/defaultWishes.json';
 import {
   encodeWishesToHash,
   exportWishesJson,
-  importWishesJson,
   loadInitialWishes,
   MAX_SLOTS,
+  normalizeWishes,
   saveWishesToStorage
 } from './utils/wishCodec';
 
@@ -141,15 +142,11 @@ export default function App() {
     }
   }, [wishes]);
 
-  const handleExportJson = useCallback(() => {
-    const blob = new Blob([exportWishesJson(wishes)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'akari-wishes.json';
-    a.click();
-    URL.revokeObjectURL(url);
-  }, [wishes]);
+  const handleResetWishes = useCallback(() => {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    setWishes(normalizeWishes(defaultWishes));
+    setActiveSlot(1);
+  }, []);
 
   const handleImportText = useCallback((plainText) => {
     const lines = plainText
@@ -332,6 +329,7 @@ export default function App() {
             onEditWish={setEditingWish}
             onShareUrl={handleShareUrl}
             onImportText={handleImportText}
+            onResetWishes={handleResetWishes}
           />
         </aside>
       </main>
