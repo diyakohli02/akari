@@ -1,6 +1,6 @@
 import defaultWishes from '../data/defaultWishes.json';
 
-export const STORAGE_KEY = 'akari_wishes_v1';
+export const STORAGE_KEY = 'akari_wishes_v2';
 export const MAX_SLOTS = 8;
 
 const DEFAULT_COLORS = [
